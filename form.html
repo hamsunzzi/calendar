@@ -36,6 +36,13 @@ button{font:inherit;border:0;cursor:pointer;border-radius:14px}
 #copy{flex:1;background:var(--p);color:#fff;font-size:16px;font-weight:800;padding:15px}
 #copy:hover{filter:brightness(.96)}
 #reset{background:#fff;border:1px solid var(--pb);color:var(--s);font-size:14px;padding:0 18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--pb);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.row small{display:block;font-size:12px;color:var(--s)}
+.cnt{display:flex;align-items:center;gap:6px;flex:none}
+.cnt button{width:30px;height:30px;border-radius:50%;border:1px solid var(--pb);background:#fff;color:var(--p);font-size:17px;font-weight:800;padding:0}
+.cnt b{min-width:18px;text-align:center}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{accent-color:var(--p);width:16px;height:16px}
 .msg{text-align:center;font-size:13px;margin-top:10px;min-height:20px;color:var(--s)}
 .msg.ok{color:var(--p);font-weight:700}
 .msg.err{color:#c0392b;font-weight:700}
@@ -64,26 +71,36 @@ button{font:inherit;border:0;cursor:pointer;border-radius:14px}
 <div class="f"><div class="lab"><span class="num">6</span>얼굴 성형</div>
 <div class="chips" id="g_face">
 <label><input type="radio" name="face" value="안 함" checked><span>안 함</span></label>
-<label><input type="radio" name="face" value="가벼운 개변 (무료)"><span>가벼운 개변 · 무료</span></label>
-<label><input type="radio" name="face" value="인상을 크게 바꾸는 개변 (+10,000원)"><span>크게 바꾸는 개변 · +1만원</span></label>
+<label><input type="radio" name="face" value="색 조정만 (기본 포함)"><span>색 조정만 · 무료</span></label>
+<label><input type="radio" name="face" value="라이트 성형 (+10,000원)" data-p="10000"><span>라이트 성형 · +1만원</span></label>
+<label><input type="radio" name="face" value="풀 성형 (+30,000원)" data-p="30000"><span>풀 성형 · +3만원</span></label>
 </div></div>
 
-<div class="f"><div class="lab"><span class="num">7</span>방송에 쓸 트래킹 장비</div>
+<div class="f"><div class="lab"><span class="num">7</span>추가 옵션<span class="opt">해당하는 것만</span></div>
+<div class="row"><div>헤어 브릿지 개수<small>1~2곳 +1만원 · 그 이상 1곳마다 +5천원 · 그라데이션 포함</small></div><div class="cnt" data-k="br"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+<div class="row"><div>헤어 · 의상 추가 (옷장)<small>개당 +5천원</small></div><div class="cnt" data-k="ward"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+<div class="row"><label class="chk"><input type="checkbox" id="o_hair" data-p="10000">비대응 헤어 이식</label><span>+1만원</span></div>
+<div class="row"><label class="chk"><input type="checkbox" id="o_cloth" data-p="20000">비대응 의상 이식</label><span>+2만원</span></div>
+<div class="row"><label class="chk"><input type="checkbox" id="o_priv" data-p="30000">포트폴리오 비공개</label><span>+3만원</span></div>
+<div class="row"><label class="chk"><input type="checkbox" id="o_rush" data-p="200000">당일 빠른 마감 (문의 필수)</label><span>+20만원</span></div>
+</div>
+
+<div class="f"><div class="lab"><span class="num">8</span>방송에 쓸 트래킹 장비</div>
 <div class="chips">
 <label><input type="radio" name="dev" value="아이폰·아이패드 (Face ID)"><span>아이폰 · 아이패드</span></label>
-<label><input type="radio" name="dev" value="웹캠만"><span>웹캠만</span></label>
+<label><input type="radio" name="dev" value="웹캠만"><span>웹캠만 (표정 인식이 약해요)</span></label>
 <label><input type="radio" name="dev" value="아직 모름" checked><span>아직 모름</span></label>
 </div></div>
 
-<div class="f"><div class="lab"><span class="num">8</span>희망 완료일<span class="opt">선택</span></div>
+<div class="f"><div class="lab"><span class="num">9</span>희망 완료일<span class="opt">선택</span></div>
 <input type="text" id="due" placeholder="예) 11월 20일까지 / 급하지 않아요"></div>
 
-<div class="f"><div class="lab"><span class="num">9</span>그 밖에 궁금한 점<span class="opt">선택</span></div>
+<div class="f"><div class="lab"><span class="num">10</span>그 밖에 궁금한 점<span class="opt">선택</span></div>
 <textarea id="etc" placeholder="자유롭게 적어주세요"></textarea></div>
 
 <div class="f"><label class="agree"><input type="checkbox" id="pf"><span><b>샘플 모집 안내를 확인했어요.</b><br>할인가로 진행하는 대신 완성본이 포트폴리오로 공개될 수 있어요.</span></label></div>
 
-<div class="est"><div>예상 견적<small>파츠비는 별도 · 최종 금액은 상담 후 확정</small></div><b id="price">40,000원</b></div>
+<div class="est"><div>예상 견적<small>샘플가 4만원 기준 · 파츠비 별도 · 최종 금액은 상담 후 확정</small></div><b id="price">40,000원</b></div>
 
 <div class="btns"><button id="copy">신청서 복사하기</button><button id="reset">초기화</button></div>
 <p class="msg" id="msg"></p>
@@ -92,7 +109,15 @@ button{font:inherit;border:0;cursor:pointer;border-radius:14px}
 <script>
 const $=id=>document.getElementById(id);
 const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';
-function price(){return 40000+(val('face').includes('+10,000')?10000:0);}
+const cnt={br:0,ward:0};
+document.querySelectorAll('.cnt').forEach(c=>{const k=c.dataset.k,[m,,p]=c.children;m.onclick=()=>{cnt[k]=Math.max(0,cnt[k]-1);c.children[1].textContent=cnt[k];upd();};p.onclick=()=>{cnt[k]=Math.min(20,cnt[k]+1);c.children[1].textContent=cnt[k];upd();};});
+document.querySelectorAll('.row input[type=checkbox]').forEach(x=>x.addEventListener('change',()=>upd()));
+const BASE=40000;
+function brP(n){return n<=0?0:10000+Math.max(0,n-2)*5000;}
+function price(){let t=BASE;const f=document.querySelector('input[name=face]:checked');t+=+(f&&f.dataset.p||0);t+=brP(cnt.br)+cnt.ward*5000;
+ document.querySelectorAll('.row input[type=checkbox]:checked').forEach(x=>t+=+x.dataset.p);return t;}
+function opts(){const o=[];if(cnt.br)o.push('브릿지 '+cnt.br+'곳');if(cnt.ward)o.push('헤어·의상 추가 '+cnt.ward+'개');
+ document.querySelectorAll('.row input[type=checkbox]:checked').forEach(x=>o.push(x.parentElement.textContent.trim()));return o.join(', ')||'-';}
 function upd(){ $('price').textContent=price().toLocaleString('ko-KR')+'원'; sendH(); }
 document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',upd));
 function build(){
@@ -105,11 +130,12 @@ function build(){
     '4. 파츠 링크:\n'+v('parts'),
     '5. 색 · 분위기 · 커스텀:\n'+v('custom'),
     '6. 얼굴 성형: '+val('face'),
-    '7. 트래킹 장비: '+val('dev'),
-    '8. 희망 완료일: '+v('due'),
-    '9. 기타: '+v('etc'),
+    '7. 추가 옵션: '+opts(),
+    '8. 트래킹 장비: '+val('dev'),
+    '9. 희망 완료일: '+v('due'),
+    '10. 기타: '+v('etc'),
     '포트폴리오 공개 안내 확인: '+($('pf').checked?'O':'X'),
-    '예상 견적: '+price().toLocaleString('ko-KR')+'원 (+파츠비)'
+    '예상 견적: '+price().toLocaleString('ko-KR')+'원 (샘플가 기준, +파츠비)'
   ].join('\n');
 }
 function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'');}
@@ -125,7 +151,7 @@ $('copy').onclick=async()=>{
 };
 $('reset').onclick=()=>{document.querySelectorAll('input[type=text],textarea').forEach(e=>e.value='');$('pf').checked=false;
   document.querySelector('input[name=face][value="안 함"]').checked=true;document.querySelector('input[name=dev][value="아직 모름"]').checked=true;
-  $('out').style.display='none';msg('');upd();};
+  $('out').style.display='none';cnt.br=0;cnt.ward=0;document.querySelectorAll('.cnt b').forEach(b=>b.textContent='0');document.querySelectorAll('.row input[type=checkbox]').forEach(x=>x.checked=false);msg('');upd();};
 function sendH(){ if(parent!==window) parent.postMessage({hamsunzziFormHeight:Math.ceil(document.querySelector('.card').getBoundingClientRect().bottom+window.scrollY+8)},'*'); }
 addEventListener('load',()=>{sendH();setTimeout(sendH,400);});
 addEventListener('resize',sendH);
